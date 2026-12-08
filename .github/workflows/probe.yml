@@ -1,0 +1,12 @@
+name: Probe
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: runner
+        default: ubuntu-latest
+jobs:
+  p:
+    runs-on: ${{ github.event.inputs.runner }}
+    steps:
+      - run: echo "hello from ${{ github.event.inputs.runner }}"; uname -a
